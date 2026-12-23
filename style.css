@@ -157,3 +157,40 @@ footer a:hover { color: var(--accent); }
   .head-row { flex-direction: column; align-items: start; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* 제작과정 페이지 */
+.mk-film { aspect-ratio: 1920 / 804; margin-top: 36px; }
+.mk-film .play { left: 50%; top: 50%; right: auto; width: 76px; height: 76px; margin: -38px 0 0 -38px; opacity: 1; transform: none; background: rgba(0,0,0,.6); }
+.mk-film .play::after { left: 30px; top: 24px; border-left-width: 22px; border-top-width: 13px; border-bottom-width: 13px; }
+.mk-note { color: var(--muted); font-size: 15px; margin: 14px 0 0; }
+.mk-steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.mk-steps li { counter-increment: s; border-top: 2px solid var(--accent); padding-top: 16px; }
+.mk-steps h3::before { content: counter(s) ". "; }
+.mk-steps p, .mk-text p { color: var(--muted); margin: 10px 0 0; }
+.mk-wide { margin: 36px 0 0; }
+.mk-wide img, .mk-big img, .mk-row img { width: 100%; height: auto; border-radius: 6px; background: #000; }
+.mk-scene { margin: 0 0 clamp(56px, 7vw, 96px); }
+.mk-scene:last-child { margin-bottom: 0; }
+.mk-text { display: grid; grid-template-columns: 14em 1fr; gap: 8px 32px; margin-bottom: 22px; }
+.mk-text h3 { font-size: clamp(21px, 2.2vw, 26px); letter-spacing: -0.01em; }
+.mk-text p { margin: 2px 0 0; max-width: 720px; font-size: 17px; line-height: 1.75; }
+.mk-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+.mk-row figure, .mk-wide { min-width: 0; }
+.mk-row figure { margin: 0; }
+main figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+.mk-split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.mk-split ul { margin: 14px 0 0; padding-left: 1.1em; color: var(--muted); }
+.mk-split li { margin-bottom: 8px; }
+.mk-credit { margin: 0; }
+.mk-credit div { display: grid; grid-template-columns: 9em 1fr; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.mk-credit dt { color: var(--muted); }
+.mk-credit dd { margin: 0; }
+.mk-credit a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1000px) { .mk-steps { grid-template-columns: 1fr 1fr; } .mk-text { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .mk-steps, .mk-split { grid-template-columns: 1fr; gap: 24px; }
+  .mk-row { gap: 6px; } .mk-row figcaption { font-size: 12px; line-height: 1.4; }
+  .mk-credit div { grid-template-columns: 1fr; }
+  .mk-film .play { width: 56px; height: 56px; margin: -28px 0 0 -28px; } .mk-film .play::after { left: 21px; top: 17px; border-left-width: 17px; border-top-width: 10px; border-bottom-width: 10px; }
+}
+.mk-link { margin: 20px 0 0; }
