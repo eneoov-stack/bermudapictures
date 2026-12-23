@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' https://i.ytimg.com data:; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>5장. 함정 모음 | SECTOR ZERO 제작 매뉴얼</title>
+<meta name="description" content="모션그래픽 SECTOR ZERO 제작 매뉴얼 5장. 함정 모음.">
+<meta property="og:title" content="5장. 함정 모음 | SECTOR ZERO 제작 매뉴얼">
+<meta property="og:description" content="모션그래픽 SECTOR ZERO 제작 매뉴얼 5장. 함정 모음.">
+<meta property="og:image" content="assets/hero-poster.jpg">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="style.css?v=8a027b7a"><link rel="stylesheet" href="manual.css?v=8a027b7a">
+</head>
+<body>
+<header class="top">
+ <nav class="tabs" aria-label="주 메뉴"><a href="index.html">홈</a><a href="works.html">작업</a><a href="making.html" aria-current="true">제작과정</a><a href="education.html">교육</a><a href="contact.html">문의</a></nav>
+</header>
+<main class="no-hero">
+<div class="mn">
+<nav class="mn-nav" aria-label="매뉴얼 차례"><p><a href="manual-sector-zero.html">SECTOR ZERO 제작 매뉴얼</a></p><ul><li><a href="manual-sector-zero-1.html">1장. 읽기 전에</a></li><li><a href="manual-sector-zero-2.html">2장. 제작 순서</a></li><li><a href="manual-sector-zero-3.html">3장. 장면별 제작, 장면 1~8</a></li><li><a href="manual-sector-zero-4.html">3장. 장면별 제작, 장면 9~16</a></li><li><a href="manual-sector-zero-5.html">4장. 여러 장면에 쓰인 기법</a></li><li class=on><a href="manual-sector-zero-6.html">5장. 함정 모음</a><ul><li><a href="#c5s1">5.1 에펙</a></li><li><a href="#c5s2">5.2 3D</a></li><li><a href="#c5s3">5.3 연출</a></li></ul></li><li><a href="manual-sector-zero-7.html">부록. 효과 찾아보기, 점검표, 출처</a></li></ul></nav>
+<article class="mn-body">
+<p class="eyebrow">5장</p>
+<h1>함정 모음</h1>
+<p>만들면서 실제로 걸린 것들이다. 증상으로 찾을 수 있게 적었다.</p>
+<h2 id="c5s1"><span class="n">5.1</span>에펙</h2>
+<div class="tb" id="t35"><p class="cap"><b>표 5-1</b>에펙에서 걸린 것</p><div class="scroll"><table><colgroup><col class="w8"><col class="w38"><col class="w54"></colgroup><thead><tr><th>번호</th><th>증상</th><th>까닭과 해결</th></tr></thead><tbody><tr><td>1</td><td>번짐을 걸면 민트가 하늘색이 된다</td><td><code>Glow</code>가 적게 들어 있던 색까지 밝히기 때문이다. 흐린 조정 레이어를 <code>Lighten</code>으로 겹친다</td></tr><tr><td>2</td><td>하프톤이 거꾸로 나온다. 어두운 곳의 점이 크다</td><td><code>Card Dance</code>의 Scale Offset이 0이다. Multiplier와 Offset을 모두 1로 둔다</td></tr><tr><td>3</td><td>하프톤의 점이 모두 똑같이 크다</td><td>Source가 <code>Alpha 1</code>로 되어 있다. <code>Intensity 1</code>로 바꾼다</td></tr><tr><td>4</td><td>흐림 지도나 무늬에 건 효과가 무시된다</td><td>레이어를 고르는 칸 옆의 메뉴가 <code>Source</code>다. <code>Effects &amp; Masks</code>로 바꾸거나 프리컴프로 감싼다</td></tr><tr><td>5</td><td><code>Twirl</code>을 걸었는데 화면 끝이 빈다</td><td>원본이 화면 크기라서 바깥에서 끌어올 그림이 없다. 원본을 크게 만든다</td></tr><tr><td>6</td><td><code>Offset Paths</code>의 띠가 화면 밖으로 나간다</td><td>Copy Offset은 픽셀이 아니라 띠 한 칸이 1이다. 0에서 1 사이로 움직인다</td></tr><tr><td>7</td><td><code>Levels</code>의 값에 표현식을 넣기 어렵다</td><td><code>Levels (Individual Controls)</code>를 쓴다</td></tr><tr><td>8</td><td>표현식으로 넣은 <code>Levels</code> 값이 이상하다</td><td>화면에는 0~255로 보여도 식에서는 0~1로 읽고 쓰는 값이 있다. 작은 수로 먼저 시험한다</td></tr><tr><td>9</td><td>다시 렌더한 그림이 바뀌지 않는다</td><td>파일 이름이 같아 예전 그림을 보여 준다. <code>Reload Footage</code>를 하고 캐시를 비운다</td></tr><tr><td>10</td><td>효과로 움직인 것에 모션 블러가 없다</td><td>스위치는 레이어의 움직임에만 걸린다. <code>CC Force Motion Blur</code>를 쓴다</td></tr><tr><td>11</td><td>색이 다른 하프톤 셋을 겹치니 모두 하얗다</td><td><code>Screen</code>이 색을 더한다. <code>Normal</code>로 쌓는다</td></tr><tr><td>12</td><td>화면을 돌리면 모서리가 드러난다</td><td>돌리는 만큼 함께 확대한다. 1도에 5%로 기억한다</td></tr><tr><td>13</td><td>시간 비틀기에 계단이 진다</td><td>원본의 장수가 모자란다. 초당 100장짜리를 따로 뽑고 Time Resolution도 올린다</td></tr></tbody></table></div></div>
+<h2 id="c5s2"><span class="n">5.2</span>3D</h2>
+<div class="tb short" id="t36"><p class="cap"><b>표 5-2</b>3D 재료를 뽑으며 걸린 것</p><div class="scroll"><table><colgroup><col class="w8"><col class="w38"><col class="w54"></colgroup><thead><tr><th>번호</th><th>증상</th><th>까닭과 해결</th></tr></thead><tbody><tr><td>14</td><td>재질을 바꾸어도 계속 무광으로 보인다</td><td>비칠 것이 없다. 재질보다 조명을 먼저 세운다</td></tr><tr><td>15</td><td>바퀴가 옆으로 구른다</td><td>회전축이 틀렸다. 정지 화면으로는 보이지 않으니 짧은 영상으로 확인한다</td></tr><tr><td>16</td><td>렌더가 갑자기 몇 배로 느려진다</td><td>그래픽 메모리가 넘쳤다. 동시에 돌리는 수를 줄인다. 이 작업에서는 네 개까지 괜찮았고, 무거운 장면은 더 적게 돌려야 했다</td></tr><tr><td>17</td><td>앞 장면과 이어지는 자리가 조금 튄다</td><td>카메라 화각이나 화면 크기가 다르다. 두 장면의 카메라 값을 똑같이 맞춘다</td></tr><tr><td>18</td><td>색 자리 그림의 경계가 지저분하다</td><td>조명이 켜져 있거나 색 변환이 걸려 있다. <code>Emission</code> 재질로 칠하고 View Transform을 <code>Raw</code>로 바꾼다</td></tr></tbody></table></div></div>
+<h2 id="c5s3"><span class="n">5.3</span>연출</h2>
+<div class="tb short" id="t37"><p class="cap"><b>표 5-3</b>연출에서 걸린 것</p><div class="scroll"><table><colgroup><col class="w8"><col class="w38"><col class="w54"></colgroup><thead><tr><th>번호</th><th>증상</th><th>까닭과 해결</th></tr></thead><tbody><tr><td>19</td><td>소리에 맞췄는데 약하다</td><td>타점에서 바뀌는 양이 다른 프레임과 비슷하다. 타점 앞을 조용하게 하거나 타점에서 두 가지를 함께 바꾼다</td></tr><tr><td>20</td><td>장면은 화려한데 무엇인지 모르겠다</td><td>아이디어가 둘 이상이다. 하나를 뺀다</td></tr><tr><td>21</td><td>숫자나 글자가 읽히지 않는다</td><td>밝은 화면에서 번짐이 세다. 글자가 나오는 구간만 번짐을 낮춘다</td></tr><tr><td>22</td><td>모든 장면이 비슷해 보인다</td><td>같은 기법을 되풀이했다. 장면마다 중심 기법을 하나씩 다르게 정한다</td></tr><tr><td>23</td><td>마지막이 갑자기 끝난 느낌이다</td><td>이름이 다 켜진 뒤 멈춰 있는 시간이 모자란다. 이 작품은 60프레임을 두었다</td></tr><tr><td>24</td><td>보는 사람이 눈이 아프다고 한다</td><td>화면 전체가 번쩍이는 횟수가 많다. 25프레임(1초)에 세 번을 넘지 않게 하고, 넘으면 경고를 적는다</td></tr></tbody></table></div></div>
+
+<nav class="mn-pn" aria-label="앞뒤 장"><a href="manual-sector-zero-5.html"><span>이전</span>4장. 여러 장면에 쓰인 기법</a><a class="nx" href="manual-sector-zero-7.html"><span>다음</span>부록. 효과 찾아보기, 점검표, 출처</a></nav>
+</article>
+</div>
+
+</main>
+<footer>
+ <span>&copy; 2026 BermudaPictures</span>
+ <span class="links"><a href="mailto:bermudapicture@naver.com">bermudapicture@naver.com</a><a href="https://www.youtube.com/@bermudapictures" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/Bermuda._.Pictures" target="_blank" rel="noopener">Instagram</a></span>
+</footer>
+<div class="lightbox" hidden><div class="lb-in"><button class="lb-close" type="button" aria-label="닫기"></button><div class="lb-frame"></div></div></div>
+<script src="site.js?v=8a027b7a"></script>
+</body>
+</html>

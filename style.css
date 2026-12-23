@@ -1,4 +1,4 @@
-/* 버뮤다픽쳐스 홈페이지 — 브랜드 사이트, 탭 넷(홈·작업·교육·문의). 검정 + 채널 주황 #FFB600 */
+/* 버뮤다픽쳐스 홈페이지 — 브랜드 사이트, 탭 다섯(홈·작업·제작과정·교육·문의). 검정 + 채널 주황 #FFB600 */
 :root {
   --bg: #0b0b0c;
   --bg-2: #141416;
@@ -23,14 +23,14 @@ button { font: inherit; color: inherit; }
 
 /* 머리 — 같은 크기의 유리 상자 넷을 가운데에 고르게 (사용자 2026-10-04: 로고·문의 버튼 없이 탭 넷만) */
 .top { position: fixed; top: 16px; left: 0; right: 0; z-index: 20; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
-.tabs { pointer-events: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: min(560px, 100%); }
+.tabs { pointer-events: auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; width: min(700px, 100%); }
 .tabs a { display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 14px;
   color: rgba(243, 239, 232, 0.78); font-size: 15px; font-weight: 600; letter-spacing: 0.02em;
   background: rgba(22, 22, 25, 0.45); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.07);
   transition: color .2s, background .2s, border-color .2s, transform .2s; }
 .tabs a:hover { color: var(--text); background: rgba(40, 40, 44, 0.55); border-color: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
-.tabs a[aria-current="page"] { color: var(--accent); background: rgba(255, 182, 0, 0.1); border-color: rgba(255, 182, 0, 0.45); }
+.tabs a[aria-current] { color: var(--accent); background: rgba(255, 182, 0, 0.1); border-color: rgba(255, 182, 0, 0.45); }
 main.no-hero { padding-top: 80px; }
 
 /* 히어로 */
@@ -146,8 +146,8 @@ footer a:hover { color: var(--accent); }
   .member-box { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .tabs { gap: 8px; }
-  .tabs a { height: 44px; font-size: 14px; border-radius: 12px; }
+  .top { padding: 0 12px; } .tabs { gap: 6px; }
+  .tabs a { height: 44px; font-size: clamp(12px, 3.5vw, 14px); letter-spacing: -0.02em; white-space: nowrap; border-radius: 12px; }
   .teach, .series { grid-template-columns: 1fr; }
   .grid.four, .grid.three { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .work .meta { padding: 12px 10px; }
@@ -194,3 +194,4 @@ main figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
   .mk-film .play { width: 56px; height: 56px; margin: -28px 0 0 -28px; } .mk-film .play::after { left: 21px; top: 17px; border-left-width: 17px; border-top-width: 10px; border-bottom-width: 10px; }
 }
 .mk-link { margin: 20px 0 0; }
+.mk-doors { margin-top: 36px; }
